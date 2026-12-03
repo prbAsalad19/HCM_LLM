@@ -1,4 +1,0 @@
-#ifndef CONTEXT_ASSEMBLER
-#define CONTEXT_ASSEMBLER
-
-#endif
