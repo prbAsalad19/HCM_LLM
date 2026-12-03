@@ -1,5 +1,5 @@
-#ifndef CONTEXT_ASSEMBLER
-#define CONTEXT_ASSEMBLER
+#ifndef CONTEXT_ASSEMBLER_HPP
+#define CONTEXT_ASSEMBLER_HPP
 
 #include "core/ContextStore.hpp"
 #include "core/Types.hpp"

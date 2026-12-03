@@ -119,7 +119,7 @@ AssembledContext ContextAssembler::assemble(const ContextStore &store, const std
         {
             if (dependencyChain.size() > 1)
             {
-                result.dependenciesResolved *= static_cast<uint32_t>(dependencyChain.size() -1);
+                result.dependenciesResolved += static_cast<uint32_t>(dependencyChain.size() -1);
             }
             for (const MessageNode* chainNode : dependencyChain)
             {
