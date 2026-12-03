@@ -13,31 +13,29 @@ MessageID ContextStore::addMessage(MessageNode node)
     return id;
 }
 
-TopicID ContextStore::createTopic(const std::string &name, const std::vector<Embedding> &initialProtorypes)
+TopicID ContextStore::createTopic(const std::vector<Embedding> &initialProtoyypes)
 {
     TopicID id{m_nextTopicId++};
     Topic topic;
     topic.id = id;
-    topic.name = name;
-    topic.prototypeEmbeddings = initialProtorypes;
+    topic.prototypeEmbeddings = initialProtoyypes;
     topic.isActive = true;
     m_topics.emplace(id, std::move(topic));
     return id;
 }
 
-BranchID ContextStore::createBranch(TopicID topicId, const std::string& name) 
+BranchID ContextStore::createBranch(TopicID topicId) 
 {
     auto topicIt = m_topics.find(topicId);
     if (topicIt == m_topics.end()) 
     {
-        return BranchID{0}; // ID 0 = non valido
+        return BranchID{0}; // ID 0 = not valid
     }
 
     BranchID id{m_nextBranchId++};
     Branch branch;
     branch.id = id;
     branch.topicId = topicId;
-    branch.name = name;
     branch.isActive = true;
 
     topicIt->second.branchIds.push_back(id);
@@ -81,12 +79,11 @@ void ContextStore::updateMessageStatus(MessageID msgId, InfoStatus newStatus)
     }
 }
 
-void ContextStore::updateImportanceScores(MessageID msgId, float persistent, float relevance) 
+void ContextStore::updateImportanceScores(MessageID msgId, float persistent) 
 {
     if (auto it = m_messages.find(msgId); it != m_messages.end()) 
     {
         it->second.persistentImportance = persistent;
-        it->second.queryRelevance = relevance;
     }
 }
 

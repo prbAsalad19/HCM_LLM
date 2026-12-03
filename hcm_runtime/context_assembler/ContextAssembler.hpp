@@ -4,6 +4,7 @@
 #include "core/ContextStore.hpp"
 #include "core/Types.hpp"
 #include <cstdint>
+#include <unordered_map>
 #include <vector>
 #include <unordered_set>
 
@@ -16,6 +17,7 @@ struct AssemblerConfig
     float persistentWeight = 0.4f; // alpha
     float relevanceWeight = 0.6f; // beta
     float globalPersistentThreshold = 0.85f;
+    float outOfTopicConfidence = 0.8f;
     bool includeHistorical = true;
 };
 
@@ -36,7 +38,8 @@ public:
     const AssemblerConfig& getConfig() const { return m_config; }
 
     AssembledContext assemble(const ContextStore& store,
-                              const std::vector<TopicAssignment>& activeTopics) const;
+                              const std::vector<TopicAssignment>& activeTopics,
+                              const std::unordered_map<MessageID, float>& relevanceMap) const;
                               
 private:
     AssemblerConfig m_config;
@@ -48,7 +51,7 @@ private:
     };
 
     bool isEligible(const MessageNode& node) const;
-    float computeScore(const MessageNode& node, float topicConfidence) const;
+    float computeScore(const MessageNode& node, float topicConfidence, float queryRelevance) const;
 
     void collectWithDependencies(const ContextStore& store,
                                  const MessageNode* node, 

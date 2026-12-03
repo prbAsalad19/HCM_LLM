@@ -114,7 +114,6 @@ struct MessageNode
     std::vector<MessageRelation> relations;
 
     float persistentImportance = 0.0f; // long term value
-    float queryRelevance = 0.0f; // updated ad hoc
 
     Embedding semanticEmbedding;
 };
@@ -123,7 +122,6 @@ struct Branch
 {
     BranchID id;
     TopicID topicId;
-    std::string name;
     std::vector<MessageID> messageIds;
     bool isActive = true;
 };
@@ -131,7 +129,6 @@ struct Branch
 struct Topic 
 {
     TopicID id;
-    std::string name;
     std::vector<BranchID> branchIds;
     std::vector<Embedding> prototypeEmbeddings;
     uint64_t lastActivityTurn = 0;

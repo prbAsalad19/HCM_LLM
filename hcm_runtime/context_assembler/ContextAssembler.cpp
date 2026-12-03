@@ -26,10 +26,10 @@ bool ContextAssembler::isEligible(const MessageNode &node) const
     return false;
 }
 
-float ContextAssembler::computeScore(const MessageNode &node, float topicConfidence) const
+float ContextAssembler::computeScore(const MessageNode &node, float topicConfidence, float queryRelevance) const
 {
     float baseScore = (m_config.persistentWeight * node.persistentImportance) + 
-                      (m_config.relevanceWeight * node.queryRelevance);
+                      (m_config.relevanceWeight * queryRelevance);
     return baseScore * topicConfidence;
 }
 
@@ -40,9 +40,7 @@ void ContextAssembler::collectWithDependencies(const ContextStore &store, const 
 
     for (const auto& rel : node->relations)
     {
-        if (rel.type == RelationType::DependsOn ||
-            rel.type == RelationType::Corrects  ||
-            rel.type == RelationType::Updates)
+        if (rel.type == RelationType::DependsOn)
         {
             const MessageNode* depNode = store.getMessage(rel.targetMessageId);
             if (depNode && !visited.count(depNode->id))
@@ -56,7 +54,7 @@ void ContextAssembler::collectWithDependencies(const ContextStore &store, const 
     chainTokens += node->tokenCount;
 }
 
-AssembledContext ContextAssembler::assemble(const ContextStore &store, const std::vector<TopicAssignment> &activeTopics) const
+AssembledContext ContextAssembler::assemble(const ContextStore &store, const std::vector<TopicAssignment> &activeTopics, const std::unordered_map<MessageID, float>& relevanceMap) const
 {
     AssembledContext result;
     std::unordered_map<MessageID, ScoredCandidate> candidateMap;
@@ -68,7 +66,7 @@ AssembledContext ContextAssembler::assemble(const ContextStore &store, const std
         {
             if (!isEligible(*msg)) continue;
             
-            float score = computeScore(*msg, topicAssign.confidence);
+            float score = computeScore(*msg, topicAssign.confidence, relevanceMap.at(msg->id));
             auto it = candidateMap.find(msg->id);
             if (it == candidateMap.end() || score > it->second.finalScore)
             {
@@ -77,11 +75,14 @@ AssembledContext ContextAssembler::assemble(const ContextStore &store, const std
         }
     }
 
-    for (const auto& [id, msg] : store.getAllMessages()) {
-        if (msg.persistentImportance >= m_config.globalPersistentThreshold && isEligible(msg)) {
-            if (!candidateMap.count(id)) {
+    for (const auto& [id, msg] : store.getAllMessages()) 
+    {
+        if (msg.persistentImportance >= m_config.globalPersistentThreshold && isEligible(msg)) 
+        {
+            if (!candidateMap.count(id)) 
+            {
                 // Confidence reduces (0.8) <- out of topic
-                float score = computeScore(msg, 0.8f);
+                float score = computeScore(msg, m_config.outOfTopicConfidence, relevanceMap.at(msg.id));
                 candidateMap[id] = ScoredCandidate{&msg, score};
             }
         }
@@ -95,12 +96,17 @@ AssembledContext ContextAssembler::assemble(const ContextStore &store, const std
     }
     result.candidateCount = static_cast<uint32_t>(ranked.size());
 
-    std::sort(ranked.begin(), ranked.end(), [](const ScoredCandidate& a, const ScoredCandidate& b) {
-        if (a.finalScore!= b.finalScore)
+    std::sort(ranked.begin(), ranked.end(), [](const ScoredCandidate& a, const ScoredCandidate& b) 
+    {
+        if (a.finalScore != b.finalScore) 
         {
-            return a.finalScore > b.finalScore;
+            return a.finalScore > b.finalScore; // Higher score first
         }
-        return a.node->turnIndex > b.node->turnIndex;
+        if (a.node->turnIndex != b.node->turnIndex) 
+        {
+            return a.node->turnIndex > b.node->turnIndex; // More recent turn first
+        }
+        return a.node->id.value > b.node->id.value; // Deterministic fallback: higher ID first (or < for lower ID first)
     });
 
     std::unordered_set<MessageID> selectedIds;

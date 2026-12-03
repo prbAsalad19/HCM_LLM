@@ -14,15 +14,15 @@ public:
     ContextStore() = default;
     
     MessageID addMessage(MessageNode node);
-    TopicID createTopic(const std::string& name, const std::vector<Embedding>& initialProtorypes = {});
-    BranchID createBranch(TopicID topicId, const std::string& name);
+    TopicID createTopic(const std::vector<Embedding>& initialProtoyypes = {});
+    BranchID createBranch(TopicID topicId);
 
     void assignMessageToTopic(MessageID msgId, TopicID topicId, float confidence = 1.0f);
     void assignMessageToBranch(MessageID msgId, BranchID branchId, float confidence = 1.0f);
     void addRelation(MessageID sourceMsgId, MessageRelation relation);
 
     void updateMessageStatus(MessageID msgId, InfoStatus newStatus);
-    void updateImportanceScores(MessageID msgId, float persistent, float relevance);
+    void updateImportanceScores(MessageID msgId, float persistent);
 
     const MessageNode* getMessage(MessageID id) const;
     MessageNode* getMutableMessage(MessageID id);

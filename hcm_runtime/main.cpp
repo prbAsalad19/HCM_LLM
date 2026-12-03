@@ -2,6 +2,7 @@
 #include "context_assembler/core/ContextStore.hpp"
 #include "context_assembler/core/Types.hpp"
 #include <iostream>
+#include <unordered_map>
 
 using namespace hcm;
 
@@ -9,17 +10,19 @@ int main()
 {
     ContextStore store;
 
-    TopicID vulkanTopic = store.createTopic("Vulkan Renderer");
-    TopicID printTopic  = store.createTopic("3D Printing");
+    std::unordered_map<MessageID, float> relevanceMap;
+
+    TopicID vulkanTopic = store.createTopic();
+    TopicID printTopic  = store.createTopic();
 
     MessageID m1 = store.addMessage({
         .turnIndex = 1,
         .role = Role::User,
         .content = "Target hardware: GPU mobile Tile-Based (Adreno 740), no raytracing.",
         .tokenCount = 25,
-        .persistentImportance = 0.90f,
-        .queryRelevance = 0.15f
+        .persistentImportance = 0.90f
     });
+    relevanceMap[m1] = 0.15f;
     store.assignMessageToTopic(m1, vulkanTopic, 1.0f);
 
     // Turno 2: Scelta vecchia poi superata
@@ -29,9 +32,9 @@ int main()
         .content = "Usiamo Forward Rendering tradizionale con MSAA 4x.",
         .tokenCount = 20,
         .status = InfoStatus::Superseded, // Verrà scartato dall'assembler
-        .persistentImportance = 0.30f,
-        .queryRelevance = 0.40f
+        .persistentImportance = 0.30f
     });
+    relevanceMap[m2] = 0.40f;
     store.assignMessageToTopic(m2, vulkanTopic, 1.0f);
 
     // Turno 3: Digressione su altro topic (Stampa 3D)
@@ -40,9 +43,9 @@ int main()
         .role = Role::User,
         .content = "Che temperatura consigli per il PETG sul piatto in PEI?",
         .tokenCount = 20,
-        .persistentImportance = 0.20f,
-        .queryRelevance = 0.05f
+        .persistentImportance = 0.20f
     });
+    relevanceMap[m3] = 0.05f;
     store.assignMessageToTopic(m3, printTopic, 1.0f);
 
     // Turno 4: Nuova decisione che dipende dal vincolo del turno 1 (m1)
@@ -51,9 +54,9 @@ int main()
         .role = Role::Assistant,
         .content = "Meglio usare Subpass Vulkan per sfruttare la tile memory della GPU.",
         .tokenCount = 30,
-        .persistentImportance = 0.70f,
-        .queryRelevance = 0.95f
+        .persistentImportance = 0.70f
     });
+    relevanceMap[m4] = 0.95f;
     store.assignMessageToTopic(m4, vulkanTopic, 1.0f);
     // m4 dipende da m1: anche se m1 ha queryRelevance bassa, l'assembler deve trascinarlo dentro!
     store.addRelation(m4, MessageRelation{m1, RelationType::DependsOn, 1.0f});
@@ -63,7 +66,7 @@ int main()
     config.tokenBudget = 60;
     ContextAssembler assembler(config);
 
-    AssembledContext ctx = assembler.assemble(store, {TopicAssignment{vulkanTopic, 1.0f}});
+    AssembledContext ctx = assembler.assemble(store, {TopicAssignment{vulkanTopic, 1.0f}}, relevanceMap);
 
     // 4. Stampa risultati
     std::cout << "Candidati valutati: " << ctx.candidateCount << "\n";
@@ -77,4 +80,5 @@ int main()
     }
 
     return 0;
+
 }
