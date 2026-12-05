@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <unordered_map>
 #include <vector>
 #include <cstdint>
 #include <compare>
@@ -160,6 +161,26 @@ template <> struct hash<hcm::BranchID>
     {
         return hash<uint32_t>{}(id.value);
     }
+};
+
+}
+
+namespace hcm 
+{
+
+struct RelevanceMap
+{
+    std::unordered_map<MessageID, float> values;
+
+    RelevanceMap() = default;
+    RelevanceMap(std::unordered_map<MessageID, float> v) : values(std::move(v)) {}
+
+    RelevanceMap& operator=(std::unordered_map<MessageID, float> v) {
+        values = std::move(v);
+        return *this;
+    }
+
+    bool operator==(const RelevanceMap& other) const noexcept = default;
 };
 
 }

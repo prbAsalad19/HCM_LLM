@@ -10,7 +10,7 @@ int main()
 {
     ContextStore store;
 
-    std::unordered_map<MessageID, float> relevanceMap;
+    RelevanceMap relevanceMap;
 
     TopicID vulkanTopic = store.createTopic();
     TopicID printTopic  = store.createTopic();
@@ -22,7 +22,7 @@ int main()
         .tokenCount = 25,
         .persistentImportance = 0.90f
     });
-    relevanceMap[m1] = 0.15f;
+    relevanceMap.values[m1] = 0.15f;
     store.assignMessageToTopic(m1, vulkanTopic, 1.0f);
 
     // Turno 2: Scelta vecchia poi superata
@@ -34,7 +34,7 @@ int main()
         .status = InfoStatus::Superseded, // Verrà scartato dall'assembler
         .persistentImportance = 0.30f
     });
-    relevanceMap[m2] = 0.40f;
+    relevanceMap.values[m2] = 0.40f;
     store.assignMessageToTopic(m2, vulkanTopic, 1.0f);
 
     // Turno 3: Digressione su altro topic (Stampa 3D)
@@ -45,7 +45,7 @@ int main()
         .tokenCount = 20,
         .persistentImportance = 0.20f
     });
-    relevanceMap[m3] = 0.05f;
+    relevanceMap.values[m3] = 0.05f;
     store.assignMessageToTopic(m3, printTopic, 1.0f);
 
     // Turno 4: Nuova decisione che dipende dal vincolo del turno 1 (m1)
@@ -56,7 +56,7 @@ int main()
         .tokenCount = 30,
         .persistentImportance = 0.70f
     });
-    relevanceMap[m4] = 0.95f;
+    relevanceMap.values[m4] = 0.95f;
     store.assignMessageToTopic(m4, vulkanTopic, 1.0f);
     // m4 dipende da m1: anche se m1 ha queryRelevance bassa, l'assembler deve trascinarlo dentro!
     store.addRelation(m4, MessageRelation{m1, RelationType::DependsOn, 1.0f});

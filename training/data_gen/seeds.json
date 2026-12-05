@@ -1,0 +1,223 @@
+{
+  "relations": [
+    "constraint",
+    "decision",
+    "correction",
+    "elaboration",
+    "question",
+    "confirmation",
+    "comparison",
+    "dependency",
+    "summary",
+    "None"
+  ],
+  "domains": {
+    "hardware": {
+      "entities": {
+        "Intel N100": {
+          "constraints": [
+            "power draw under 15W",
+            "max budget $200",
+            "passive cooling only",
+            "must fit in a 1L mini PC case"
+          ],
+          "specs": {
+            "ram": ["8GB DDR4", "16GB DDR5", "32GB DDR5"],
+            "storage": ["512GB NVMe Gen3", "1TB SATA SSD", "2TB NVMe Gen3 x2"],
+            "network": ["dual 2.5GbE", "single 1GbE", "Wi-Fi 6E module"],
+            "tdp": ["6W TDP", "10W PL1 limit", "15W burst TDP"]
+          }
+        },
+        "Raspberry Pi 5": {
+          "constraints": [
+            "max budget $120",
+            "must run off PoE+",
+            "fits in official case",
+            "24/7 headless operation"
+          ],
+          "specs": {
+            "ram": ["4GB LPDDR4X", "8GB LPDDR4X", "16GB LPDDR4X"],
+            "cooling": ["official active cooler", "heatsink case", "30mm PWM fan"],
+            "storage": ["64GB A2 microSD", "PCIe 2.0 NVMe HAT", "USB 3.0 SSD boot"],
+            "power": ["27W USB-C PSU", "5V 5A rail", "PoE+ HAT"]
+          }
+        },
+        "RTX 4070": {
+          "constraints": [
+            "PSU limit 650W",
+            "dual-slot card max",
+            "budget under $600",
+            "case length clearance 300mm"
+          ],
+          "specs": {
+            "vram": ["12GB GDDR6X", "192-bit memory bus", "504 GB/s bandwidth"],
+            "power": ["200W TGP", "16-pin 12VHPWR", "dual 8-pin adapter"],
+            "display": ["1440p 144Hz", "4K 60Hz DLSS 3.5", "DisplayPort 1.4a"],
+            "cooling": ["dual-fan cooler", "zero-RPM idle mode", "undervolted to 165W"]
+          }
+        }
+      }
+    },
+    "software": {
+      "entities": {
+        "PostgreSQL 16": {
+          "constraints": [
+            "zero downtime migration",
+            "RAM limit 4GB",
+            "strict ACID compliance",
+            "daily automated backups"
+          ],
+          "specs": {
+            "extensions": ["pgvector extension", "PostGIS", "pg_stat_statements"],
+            "tuning": ["1GB shared_buffers", "PgBouncer connection pooling", "WAL archiving"],
+            "storage": ["JSONB GIN indexing", "table partitioning", "NVMe tablespace"],
+            "network": ["port 5432", "SSL enforce mode", "read-replica streaming"]
+          }
+        },
+        "FastAPI": {
+          "constraints": [
+            "latency under 30ms",
+            "Python 3.12 only",
+            "no heavy ORM",
+            "stateless JWT auth"
+          ],
+          "specs": {
+            "server": ["4 Uvicorn workers", "Gunicorn process manager", "HTTP/2 Hypercorn"],
+            "validation": ["Pydantic v2 models", "strict type hints", "custom middleware"],
+            "api": ["async endpoints", "OpenAPI 3.1 schema", "WebSocket streaming"],
+            "deployment": ["port 8080", "rate limiting 100 req/s", "Prometheus metrics"]
+          }
+        },
+        "Docker": {
+          "constraints": [
+            "image size under 150MB",
+            "rootless mode only",
+            "offline air-gapped registry",
+            "read-only root filesystem"
+          ],
+          "specs": {
+            "base": ["Alpine 3.19 base", "Debian slim image", "Distroless runtime"],
+            "build": ["multi-stage build", "BuildKit cache mounts", "non-root user UID 1000"],
+            "network": ["custom bridge network", "host network mode", "internal DNS"],
+            "orchestration": ["Compose v2", "healthcheck interval 10s", "tmpfs volume"]
+          }
+        }
+      }
+    },
+    "cooking": {
+      "entities": {
+        "Sourdough Bread": {
+          "constraints": [
+            "no commercial yeast",
+            "fermentation under 18 hours",
+            "dairy-free recipe",
+            "crusty artisan finish"
+          ],
+          "specs": {
+            "hydration": ["72% hydration", "78% high hydration", "65% stiff dough"],
+            "flour": ["100% bread flour", "80% white 20% whole wheat", "15% rye blend"],
+            "baking": ["230°C Dutch oven", "20 minutes covered with steam", "25 minutes uncovered"],
+            "starter": ["100% hydration levain", "20% inoculation", "bulk ferment at 25°C"]
+          }
+        },
+        "Neapolitan Pizza": {
+          "constraints": [
+            "prep time under 24 hours",
+            "vegetarian toppings only",
+            "feeds 6 people",
+            "no stand mixer needed"
+          ],
+          "specs": {
+            "flour": ["Caputo 00 flour", "W280 protein strength", "3% sea salt"],
+            "hydration": ["62% hydration", "65% hydration", "68% hydration"],
+            "oven": ["450°C pizza stone", "90-second bake", "wood-fired deck"],
+            "toppings": ["crushed San Marzano tomatoes", "fior di latte mozzarella", "fresh basil and EVOO"]
+          }
+        },
+        "Sous-Vide Steak": {
+          "constraints": [
+            "gluten-free marinade",
+            "ready by 8:00 PM",
+            "no smoke indoors",
+            "budget under $50"
+          ],
+          "specs": {
+            "temp": ["54.5°C medium-rare", "57°C medium", "52°C rare"],
+            "time": ["2 hours bath", "3 hours thick cut", "90 minutes minimum"],
+            "sear": ["cast iron skillet sear", "avocado oil high smoke point", "45 seconds per side"],
+            "aromatics": ["crushed garlic cloves", "fresh rosemary sprigs", "smoked flaky salt"]
+          }
+        }
+      }
+    },
+    "travel": {
+      "entities": {
+        "Tokyo to Kyoto Trip": {
+          "constraints": [
+            "no overnight buses",
+            "hotel budget under $1200",
+            "vegetarian food options",
+            "carry-on luggage only"
+          ],
+          "specs": {
+            "transport": ["Nozomi Shinkansen", "7-day JR Pass", "Suica IC card"],
+            "luggage": ["40L travel backpack", "10kg cabin limit", "coin locker storage"],
+            "stay": ["traditional Kyoto ryokan", "business hotel near station", "Shinjuku capsule hotel"],
+            "connectivity": ["10GB travel eSIM", "pocket Wi-Fi router", "offline Google Maps"]
+          }
+        },
+        "Dolomites Hiking": {
+          "constraints": [
+            "no technical climbing gear",
+            "dog-friendly trails",
+            "max 15km per day",
+            "public transit access only"
+          ],
+          "specs": {
+            "gear": ["Gore-Tex hiking boots", "30L daypack", "trekking poles"],
+            "route": ["Tre Cime loop", "Seceda ridgeline", "Alpe di Siusi plateau"],
+            "stay": ["mountain rifugio half-board", "Val Gardena B&B", "Cortina campsite"],
+            "weather": ["06:30 AM early start", "layered merino wool", "afternoon thunderstorm check"]
+          }
+        },
+        "Lisbon Remote Work": {
+          "constraints": [
+            "fiber internet over 300Mbps",
+            "monthly rent under €1800",
+            "walkable to metro",
+            "quiet street at night"
+          ],
+          "specs": {
+            "neighborhood": ["Príncipe Real", "Campo de Ourique", "Avenidas Novas"],
+            "workspace": ["coworking day pass", "ergonomic desk setup", "laptop-friendly cafe"],
+            "transit": ["Navegante monthly pass", "yellow tram 28", "Uber to airport"],
+            "visa": ["Schengen 90-day rule", "D8 digital nomad visa", "NIF tax number"]
+          }
+        }
+      }
+    }
+  },
+  "off_topic": [
+    "my coffee machine just broke this morning",
+    "it is pouring rain outside right now",
+    "my cat just walked right across the keyboard",
+    "I almost forgot I have a dentist appointment at 4",
+    "the neighbor is mowing the lawn so loud",
+    "I need to grab a quick glass of water"
+  ],
+  "styles": [
+    "terse and direct, very few words",
+    "chatty, friendly, uses conversational filler",
+    "in a rush, includes minor typos and lowercase",
+    "skeptical, asks sharp follow-up questions",
+    "methodical, thinks out loud step by step"
+  ],
+  "short_contextual_prompts": [
+    "why?",
+    "what about the second one?",
+    "are you sure about that?",
+    "how does that affect the previous choice?",
+    "can you break that down?",
+    "makes sense, what next?"
+  ]
+}

@@ -18,6 +18,17 @@ add_library(hcm_assembler STATIC
 target_include_directories(hcm_assembler PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/context_assembler)
 target_link_libraries(hcm_assembler PUBLIC hcm_core)
 
+add_library(hcm_benchmark STATIC
+    benchmark/Metrics.cpp
+    benchmark/Strategies.cpp
+    benchmark/CaseGenerator.cpp
+)
+target_include_directories(hcm_benchmark PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/benchmark)
+target_link_libraries(hcm_benchmark PUBLIC hcm_core hcm_assembler)
+
+add_executable(hcm_bench benchmark/BenchmarkMain.cpp)
+target_link_libraries(hcm_bench PRIVATE hcm_benchmark)
+
 add_executable(hcm_runtime
     main.cpp
 )

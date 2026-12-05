@@ -39,7 +39,7 @@ public:
 
     AssembledContext assemble(const ContextStore& store,
                               const std::vector<TopicAssignment>& activeTopics,
-                              const std::unordered_map<MessageID, float>& relevanceMap) const;
+                              const RelevanceMap& relevanceMap) const;
                               
 private:
     AssemblerConfig m_config;

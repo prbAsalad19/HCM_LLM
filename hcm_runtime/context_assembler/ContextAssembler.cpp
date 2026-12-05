@@ -54,7 +54,7 @@ void ContextAssembler::collectWithDependencies(const ContextStore &store, const 
     chainTokens += node->tokenCount;
 }
 
-AssembledContext ContextAssembler::assemble(const ContextStore &store, const std::vector<TopicAssignment> &activeTopics, const std::unordered_map<MessageID, float>& relevanceMap) const
+AssembledContext ContextAssembler::assemble(const ContextStore &store, const std::vector<TopicAssignment> &activeTopics, const RelevanceMap& relevanceMap) const
 {
     AssembledContext result;
     std::unordered_map<MessageID, ScoredCandidate> candidateMap;
@@ -66,7 +66,7 @@ AssembledContext ContextAssembler::assemble(const ContextStore &store, const std
         {
             if (!isEligible(*msg)) continue;
             
-            float score = computeScore(*msg, topicAssign.confidence, relevanceMap.at(msg->id));
+            float score = computeScore(*msg, topicAssign.confidence, relevanceMap.values.at(msg->id));
             auto it = candidateMap.find(msg->id);
             if (it == candidateMap.end() || score > it->second.finalScore)
             {
@@ -82,7 +82,7 @@ AssembledContext ContextAssembler::assemble(const ContextStore &store, const std
             if (!candidateMap.count(id)) 
             {
                 // Confidence reduces (0.8) <- out of topic
-                float score = computeScore(msg, m_config.outOfTopicConfidence, relevanceMap.at(msg.id));
+                float score = computeScore(msg, m_config.outOfTopicConfidence, relevanceMap.values.at(msg.id));
                 candidateMap[id] = ScoredCandidate{&msg, score};
             }
         }
